@@ -5,13 +5,14 @@ import { processSteps } from "@/data/process";
 export default function ProcessSection() {
   return (
     <AnimatedSection id="process" ariaLabelledby="process-title">
-      <div className="mb-10 max-w-3xl">
+      <div className="section-intro">
+        <p className="eyebrow mb-5">How projects move</p>
         <h2 id="process-title" className="section-heading text-white">
-          My Complete Build Process
+          A Clear Process, Without the Confusion
         </h2>
-        <p className="mt-5 text-base leading-8 text-muted-text">
-          Every project moves from business context to interface, engineering,
-          tracking, launch and monthly improvement.
+        <p className="section-copy">
+          You always know what is happening, why it matters and what comes next—from
+          the first conversation to launch and ongoing improvement.
         </p>
       </div>
       <ProcessTimeline steps={processSteps} />

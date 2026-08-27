@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
+import SiteStatus from "@/components/SiteStatus";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -14,21 +10,29 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://tanvir.cloud"),
-  title: "Tanvir.cloud - Websites, Apps, SEO, Tracking & Digital Systems",
+  title: {
+    default: "Tanvir.cloud | Websites, Apps & Growth Systems",
+    template: "%s | Tanvir.cloud",
+  },
   description:
     "Tanvir.cloud builds fast websites, secure backend systems, mobile apps, SEO foundations, full tracking setups and monthly digital marketing campaigns for businesses that want growth, speed and data.",
   applicationName: "Tanvir.cloud",
+  icons: {
+    icon: [{ url: "/tanvir-mark.svg", type: "image/svg+xml" }],
+    shortcut: "/tanvir-mark.svg",
+  },
+  alternates: { canonical: "/" },
+  category: "technology",
   authors: [{ name: "Tanvir" }],
   creator: "Tanvir",
   publisher: "Tanvir.cloud",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Tanvir.cloud",
+  },
   keywords: [
     "modern website development",
     "full-stack web development",
@@ -48,7 +52,7 @@ export const metadata: Metadata = {
     title: "Tanvir.cloud - Digital Systems for Modern Businesses",
     description:
       "Premium websites, full-stack systems, mobile apps, SEO, tracking and growth support built around speed, security and data.",
-    url: "https://tanvir.cloud",
+    url: "/",
     siteName: "Tanvir.cloud",
     type: "website",
   },
@@ -61,7 +65,21 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#071018",
 };
 
 export default function RootLayout({
@@ -72,10 +90,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased`}
+      className={`${spaceGrotesk.variable} antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
+      <body
+        className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground"
+        suppressHydrationWarning
+      >
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         {children}
+        <FloatingWhatsApp />
+        <SiteStatus />
       </body>
     </html>
   );

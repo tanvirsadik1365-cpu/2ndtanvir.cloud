@@ -5,14 +5,16 @@ import { projects } from "@/data/projects";
 export default function WorkSection() {
   return (
     <AnimatedSection id="work" ariaLabelledby="work-title">
-      <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="section-intro">
         <div className="max-w-3xl">
+          <p className="eyebrow mb-5">Representative solutions</p>
           <h2 id="work-title" className="section-heading text-white">
-            Business Platforms, Tracking Systems and Dashboards
+            Solutions I Can Build for Your Business
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-muted-text">
-            Selected examples of systems I can plan, build, connect and improve
-            after launch.
+          <p className="section-copy">
+            Representative project types showing how strategy, engineering,
+            analytics and growth tools can work together. Scope is tailored to
+            your goals, users and existing systems.
           </p>
         </div>
       </div>

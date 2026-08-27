@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
+import Brand from "@/components/Brand";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -18,19 +19,70 @@ const navItems = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [scrollProgress, setScrollProgress] = useState(0);
   const reducedMotion = useReducedMotionPreference();
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsOpen(false);
+    }
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const sections = navItems
+      .map(({ href }) => document.getElementById(href.slice(1)))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-28% 0px -58%", threshold: [0, 0.15, 0.4] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let ticking = false;
+    const updateProgress = () => {
+      const available = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(available > 0 ? Math.min(window.scrollY / available, 1) : 0);
+      ticking = false;
+    };
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070A]/82 shadow-[0_10px_34px_rgba(0,0,0,0.22)] backdrop-blur-xl">
+      <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-primary-blue via-cyan-200 to-accent-violet" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-[4.25rem] w-[calc(100%_-_24px)] max-w-[1200px] items-center justify-between"
+        className="mx-auto flex h-[4.25rem] w-[calc(100%_-_28px)] max-w-[1180px] items-center justify-between sm:w-[calc(100%_-_40px)]"
       >
         <a href="#home" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary-blue/35 bg-primary-blue/10 font-heading text-sm font-bold text-primary-blue shadow-[0_0_28px_rgba(56,189,248,0.16)]">
-            T
-          </span>
-          <span className="font-heading text-base font-bold text-white">Tanvir.cloud</span>
+          <Brand />
         </a>
 
         <div className="hidden items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] p-1 lg:flex">
@@ -38,7 +90,8 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-text transition duration-300 hover:bg-white/[0.07] hover:text-white"
+              aria-current={activeSection === item.href.slice(1) ? "location" : undefined}
+              className={`rounded-md px-3 py-2 text-sm font-medium transition duration-300 hover:bg-white/[0.07] hover:text-white ${activeSection === item.href.slice(1) ? "bg-primary-blue/10 text-primary-blue" : "text-muted-text"}`}
             >
               {item.label}
             </a>
@@ -61,6 +114,7 @@ export default function Navbar() {
           type="button"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
           className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 bg-white/[0.04] text-white shadow-[0_16px_34px_rgba(0,0,0,0.24)] lg:hidden"
           onClick={() => setIsOpen((value) => !value)}
         >
@@ -71,6 +125,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen ? (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -82,7 +137,8 @@ export default function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-md px-3 py-3 text-sm text-muted-text transition hover:bg-white/[0.07] hover:text-white"
+                  aria-current={activeSection === item.href.slice(1) ? "location" : undefined}
+                  className={`rounded-md px-3 py-3 text-sm transition hover:bg-white/[0.07] hover:text-white ${activeSection === item.href.slice(1) ? "bg-primary-blue/10 text-primary-blue" : "text-muted-text"}`}
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}

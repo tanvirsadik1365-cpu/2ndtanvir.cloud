@@ -23,13 +23,14 @@ const serviceIcons = [
 export default function ServicesSection() {
   return (
     <AnimatedSection id="services" ariaLabelledby="services-title">
-      <div className="mb-10 max-w-3xl">
+      <div className="section-intro">
+        <p className="eyebrow mb-5">Capabilities</p>
         <h2 id="services-title" className="section-heading text-white">
-          Complete Digital Systems for Business Growth
+          Everything Your Digital Business Needs
         </h2>
-        <p className="mt-5 text-base leading-8 text-muted-text">
-          Strategy, design, frontend, backend, mobile, SEO, tracking and
-          marketing support under one clear build direction.
+        <p className="section-copy">
+          From the screen customers see to the systems working behind it, every
+          part is planned together and explained in plain language.
         </p>
       </div>
 

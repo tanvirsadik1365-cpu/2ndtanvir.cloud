@@ -3,7 +3,7 @@
 :root {
   --background: #05070a;
   --foreground: #f8fafc;
-  --card: #0b1117;
+  --card: #0a1119;
   --primary-blue: #38bdf8;
   --accent-violet: #8b5cf6;
   --success-green: #22c55e;
@@ -20,9 +20,9 @@
   --color-success-green: var(--success-green);
   --color-muted-text: var(--muted-text);
   --color-border: var(--border);
-  --font-sans: var(--font-inter);
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: var(--font-space-grotesk);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 * {
@@ -31,6 +31,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   background: var(--background);
 }
 
@@ -38,10 +39,37 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 34rem),
-    radial-gradient(circle at 85% 8%, rgba(139, 92, 246, 0.16), transparent 30rem),
-    linear-gradient(180deg, #05070a 0%, #071018 47%, #05070a 100%);
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.15), transparent 34rem),
+    radial-gradient(circle at 88% 7%, rgba(139, 92, 246, 0.14), transparent 30rem),
+    radial-gradient(circle at 70% 42%, rgba(34, 197, 94, 0.055), transparent 36rem),
+    linear-gradient(180deg, #05070a 0%, #071018 44%, #05070a 100%);
   color: var(--foreground);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+h1,
+h2,
+h3,
+p,
+a,
+button,
+span {
+  overflow-wrap: break-word;
 }
 
 body::selection {
@@ -54,6 +82,38 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+button,
+a {
+  touch-action: manipulation;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  border-radius: 0.5rem;
+  background: var(--primary-blue);
+  padding: 0.75rem 1rem;
+  color: #031018;
+  font-weight: 700;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--primary-blue);
@@ -62,16 +122,31 @@ button:focus-visible {
 
 @layer components {
   .section-shell {
-    width: min(1200px, calc(100% - 32px));
+    width: min(1180px, calc(100% - 40px));
     margin-inline: auto;
-    padding-block: 104px;
+    padding-block: 88px;
   }
 
   .section-heading {
     font-family: var(--font-space-grotesk);
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     line-height: 1.08;
     font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .section-intro {
+    margin-bottom: 2.5rem;
+    max-width: 48rem;
+  }
+
+  .section-copy {
+    margin-top: 1.25rem;
+    max-width: 42rem;
+    color: #a9b8c8;
+    font-size: 1rem;
+    line-height: 1.85;
   }
 
   .eyebrow {
@@ -89,12 +164,59 @@ button:focus-visible {
   }
 
   .glass-panel {
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     background:
-      linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(11, 17, 23, 0.92)),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.86), rgba(7, 12, 18, 0.94)),
       rgba(11, 17, 23, 0.92);
-    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.32);
-    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .surface-card {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 1rem;
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.78), rgba(7, 12, 18, 0.94));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: border-color 200ms ease, background-color 200ms ease,
+      box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .primary-button {
+    background: #38bdf8;
+    color: #031018;
+    box-shadow: 0 12px 34px rgba(56, 189, 248, 0.22);
+  }
+
+  .primary-button:hover {
+    background: #7dd3fc;
+    box-shadow: 0 16px 42px rgba(56, 189, 248, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .secondary-button {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.055);
+    color: #fff;
+  }
+
+  .secondary-button:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(56, 189, 248, 0.1);
+    transform: translateY(-2px);
   }
 
   .code-label {
@@ -114,6 +236,17 @@ button:focus-visible {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.28), transparent);
   }
+}
+
+@keyframes loadingBar {
+  0% { transform: translateX(-100%); }
+  55% { transform: translateX(35%); }
+  100% { transform: translateX(110%); }
+}
+
+.loading-bar {
+  width: 70%;
+  animation: loadingBar 1.25s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -229,8 +362,48 @@ button:focus-visible {
 
 @media (max-width: 768px) {
   .section-shell {
-    width: min(100% - 24px, 1200px);
-    padding-block: 72px;
+    width: min(100% - 28px, 1180px);
+    padding-block: 64px;
+  }
+
+  .section-intro {
+    margin-bottom: 2rem;
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.13), transparent 22rem),
+      linear-gradient(180deg, #05070a 0%, #071018 48%, #05070a 100%);
+  }
+
+  body::before {
+    background-size: 40px 40px;
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 420px) {
+  .section-shell {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
+
+@media (hover: none) {
+  .group:hover,
+  article:hover {
+    transform: none;
   }
 }
 

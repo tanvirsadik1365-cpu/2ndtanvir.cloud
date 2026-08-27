@@ -13,24 +13,25 @@ const trackingGroups: { title: string; detail: string; icon: LucideIcon }[] = [
 export default function TrackingSection() {
   return (
     <AnimatedSection id="tracking" ariaLabelledby="tracking-title">
-      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div>
+      <div className="grid gap-8 md:gap-10">
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-5">Measurement infrastructure</p>
           <h2 id="tracking-title" className="section-heading text-white">
-            Full Tracking Setup From Day One
+            Know Which Actions Create Leads and Sales
           </h2>
-          <p className="mt-6 text-base leading-8 text-muted-text">
-            I connect websites with GA4, GTM, Meta Pixel, Google Ads and
-            Microsoft Clarity, so businesses can see what visitors do and which
-            actions turn into leads or sales.
+          <p className="mt-5 max-w-2xl text-base leading-8 text-muted-text">
+            A clean measurement layer connects important website actions to the
+            platforms your business uses, making performance easier to understand
+            and improve.
           </p>
         </div>
 
-        <div className="grid gap-5">
+        <div className="grid gap-4 md:gap-5">
           <TrackingFlow />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {trackingGroups.map(({ title, detail, icon: Icon }) => (
-              <article key={title} className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-primary-blue/20 bg-primary-blue/10 text-primary-blue">
+              <article key={title} className="rounded-xl border border-white/10 bg-white/[0.035] p-5 transition duration-300 hover:border-primary-blue/30 hover:bg-primary-blue/[0.06]">
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg border border-primary-blue/20 bg-primary-blue/10 text-primary-blue">
                   <Icon aria-hidden="true" size={18} />
                 </div>
                 <h3 className="font-heading text-lg font-semibold text-white">{title}</h3>

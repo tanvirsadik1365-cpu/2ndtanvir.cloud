@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 2ndtanvir.cloud
 
-## Getting Started
+The Tanvir.cloud portfolio and digital-services website, built with Next.js 16, React 19, TypeScript and Tailwind CSS.
 
-First, run the development server:
+## Highlights
+
+- Responsive, mobile-first interface
+- Tanvir.cloud visual identity and favicon
+- Glossy panels and accessible motion
+- Websites, apps, backend, SEO, tracking and growth services
+- Branded loading and error-recovery states
+- Automatic reconnect handling
+- WhatsApp, LinkedIn and email contact options
+- SEO metadata, Open Graph image, sitemap and robots configuration
+- Installable web-app manifest
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Contact
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: [infotanvir.uk@gmail.com](mailto:infotanvir.uk@gmail.com)
+- LinkedIn: [mr-tanvir10](https://www.linkedin.com/in/mr-tanvir10/)
+- WhatsApp: [01763 982903](https://wa.me/8801763982903)

@@ -1,5 +1,5 @@
 import AnimatedSection from "@/components/AnimatedSection";
-import { ArrowRight, CheckCircle2, TriangleAlert } from "lucide-react";
+import { CheckCircle2, TriangleAlert } from "lucide-react";
 
 const problems = ["Slow pages", "Missing tracking", "Weak SEO", "No conversion data"];
 
@@ -11,36 +11,36 @@ const systemItems = [
   "Ads and growth support",
 ];
 
-const flow = ["Website", "Backend", "Tracking", "Analytics", "Growth"];
+const capabilities = ["Website", "Backend", "Tracking", "Analytics"];
 
 export default function ProblemSection() {
   return (
     <AnimatedSection
       ariaLabelledby="problem-title"
-      className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]"
+      className="grid items-start gap-10 lg:grid-cols-[0.86fr_1.14fr]"
     >
       <div className="max-w-2xl">
+        <p className="eyebrow mb-5">The challenge</p>
         <h2 id="problem-title" className="section-heading text-white">
-          Most Websites Look Good. Few Actually Work Properly.
+          A Good-Looking Website Is Only the Start.
         </h2>
-        <p className="mt-6 text-base leading-8 text-muted-text">
-          Many websites look fine, but they do not load fast, rank well, track
-          actions or connect with ads. I build the full system behind the
-          website, so businesses can measure, improve and grow.
+        <p className="section-copy">
+          Your website should explain your value, load quickly and turn visits
+          into useful actions. I connect the design, technology, search setup
+          and measurement so every part has a clear job.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2">
-          {flow.map((item, index) => (
-            <span key={item} className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white">
+          {capabilities.map((item) => (
+            <span key={item} className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-medium text-white">
               {item}
-              {index < flow.length - 1 ? <ArrowRight aria-hidden="true" size={14} className="text-primary-blue" /> : null}
             </span>
           ))}
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <article className="glass-panel rounded-lg p-5">
+        <article className="surface-card p-5 sm:p-6">
           <div className="mb-6 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-md border border-accent-violet/25 bg-accent-violet/10 text-accent-violet">
               <TriangleAlert aria-hidden="true" size={18} />
@@ -51,14 +51,14 @@ export default function ProblemSection() {
           </div>
           <div className="grid gap-3">
             {problems.map((item) => (
-              <div key={item} className="rounded-md border border-white/10 bg-white/[0.035] px-3 py-3 text-sm text-muted-text">
+              <div key={item} className="rounded-md border border-white/10 bg-[#0b1117]/70 px-3 py-3 text-sm text-muted-text">
                 {item}
               </div>
             ))}
           </div>
         </article>
 
-        <article className="glass-panel rounded-lg border-primary-blue/25 p-5 shadow-[0_0_58px_rgba(56,189,248,0.1)]">
+        <article className="glass-panel rounded-2xl border-success-green/30 bg-[linear-gradient(180deg,rgba(34,197,94,0.1),rgba(7,12,18,0.94))] p-5 shadow-[0_0_64px_rgba(34,197,94,0.1)] sm:p-6">
           <div className="mb-6 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-md border border-success-green/25 bg-success-green/10 text-success-green">
               <CheckCircle2 aria-hidden="true" size={18} />

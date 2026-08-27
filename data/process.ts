@@ -7,31 +7,31 @@ export const processSteps: ProcessStep[] = [
   {
     title: "Strategy",
     description:
-      "Clarify the business, goals, audience, offers and required system pieces.",
+      "We define the goal, audience, priorities, timeline and what success should look like.",
   },
   {
     title: "UX & Interface",
     description:
-      "Shape a clean interface that helps visitors understand and act quickly.",
+      "I organize each screen so people can understand it and take the next step easily.",
   },
   {
     title: "Frontend Build",
     description:
-      "Build a fast, responsive experience with polished interactions.",
+      "I turn the approved design into a fast experience for phones, tablets and computers.",
   },
   {
     title: "Backend System",
     description:
-      "Connect APIs, databases, authentication, dashboards and integrations.",
+      "I connect accounts, data, payments, dashboards and other services when needed.",
   },
   {
     title: "SEO & Tracking",
     description:
-      "Set up SEO foundations, GA4, GTM, Pixel, Ads events and Clarity.",
+      "I prepare search basics and measure the actions that matter to your business.",
   },
   {
     title: "Launch & Growth",
     description:
-      "Launch cleanly, then improve traffic, reporting and conversions over time.",
+      "After careful testing, we launch and use real data to decide what to improve next.",
   },
 ];

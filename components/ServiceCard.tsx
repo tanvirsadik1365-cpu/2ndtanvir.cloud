@@ -10,9 +10,10 @@ type ServiceCardProps = {
 
 export default function ServiceCard({ service, index, icon: Icon }: ServiceCardProps) {
   return (
-    <article className="group glass-panel flex min-h-72 flex-col rounded-lg p-5 transition duration-300 hover:-translate-y-1 hover:border-primary-blue/40 hover:shadow-[0_0_42px_rgba(56,189,248,0.12)]">
+    <article className="group glass-panel relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-primary-blue/40 hover:shadow-[0_0_42px_rgba(56,189,248,0.12)]">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-blue/35 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
       <div className="mb-6 flex items-center justify-between gap-4">
-        <span className="flex h-11 w-11 items-center justify-center rounded-md border border-primary-blue/25 bg-primary-blue/10 text-primary-blue transition group-hover:border-primary-blue/45">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-blue/25 bg-primary-blue/10 text-primary-blue transition group-hover:border-primary-blue/45">
           <Icon aria-hidden="true" size={20} />
         </span>
         <span className="font-mono text-xs text-muted-text">
