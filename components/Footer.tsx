@@ -1,38 +1,39 @@
 import Brand from "@/components/Brand";
-import { Mail } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import Link from "next/link";
 
 import { LinkedInIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/contact";
 
 const navLinks = [
-  ["Home", "#home"],
-  ["Services", "#services"],
-  ["Work", "#work"],
-  ["Tracking", "#tracking"],
-  ["Process", "#process"],
-  ["About", "#about"],
-  ["Contact", "#contact"],
+  ["Home", "/#home"],
+  ["Services", "/#services"],
+  ["Work", "/#work"],
+  ["Tracking", "/#tracking"],
+  ["Process", "/#process"],
+  ["About", "/#about"],
+  ["Blog", "/blog"],
 ];
 
 const serviceLinks = [
-  "Websites + apps",
-  "Backend APIs",
-  "SEO foundations",
-  "Tracking setup",
-  "Monthly growth",
+  "Web design + apps",
+  "Technical SEO",
+  "GTM + GA4 tracking",
+  "Server-side tracking",
+  "Growth support",
 ];
 
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#05070A]">
-      <div className="mx-auto grid w-[calc(100%_-_28px)] max-w-[1180px] gap-10 py-12 sm:w-[calc(100%_-_40px)] md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.9fr_0.8fr] lg:py-16">
+      <div className="mx-auto grid w-[calc(100%_-_28px)] max-w-[1180px] gap-10 py-10 sm:w-[calc(100%_-_40px)] md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.9fr_0.8fr] lg:py-12">
         <div>
-          <a href="#home" aria-label="Tanvir.cloud home">
+          <Link href="/#home" aria-label="Tanvir.cloud home">
             <Brand />
-          </a>
+          </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted-text">
-            Premium websites, apps, backend systems, SEO, tracking and growth
-            support for businesses that need more than a basic online presence.
+            Websites, SEO and customer journey tracking—connected around one
+            goal: measurable business growth.
           </p>
         </div>
 
@@ -61,6 +62,7 @@ export default function Footer() {
         <div>
           <h2 className="code-label mb-4 text-primary-blue">Contact</h2>
           <div className="grid gap-2">
+            <span className="inline-flex items-center gap-2 text-sm text-muted-text"><MapPin size={17} aria-hidden="true" className="shrink-0 text-primary-blue" />{contact.location}</span>
             <a href={`mailto:${contact.email}?subject=Project%20Inquiry%20for%20Tanvir.cloud`} className="inline-flex items-center gap-2 text-sm text-muted-text transition hover:text-white">
               <Mail size={17} aria-hidden="true" className="shrink-0 text-primary-blue" />
               <span className="break-all">{contact.email}</span>

@@ -1,81 +1,42 @@
+import { ArrowDown, ArrowRight, CircleAlert, MousePointerClick, SearchX, SignalLow, Smartphone } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import { CheckCircle2, TriangleAlert } from "lucide-react";
 
-const problems = ["Slow pages", "Missing tracking", "Weak SEO", "No conversion data"];
-
-const systemItems = [
-  "Fast website",
-  "Backend system",
-  "SEO foundation",
-  "Tracking and analytics",
-  "Ads and growth support",
+const signals = [
+  { label: "Hard to find on Google", icon: SearchX },
+  { label: "Slow or confusing on mobile", icon: Smartphone },
+  { label: "Leads are not captured", icon: MousePointerClick },
+  { label: "Ads cannot see real results", icon: SignalLow },
 ];
-
-const capabilities = ["Website", "Backend", "Tracking", "Analytics"];
 
 export default function ProblemSection() {
   return (
-    <AnimatedSection
-      ariaLabelledby="problem-title"
-      className="grid items-start gap-10 lg:grid-cols-[0.86fr_1.14fr]"
-    >
+    <AnimatedSection ariaLabelledby="problem-title" className="story-stage stage-coral grid items-center gap-10 lg:grid-cols-[0.88fr_1.12fr]">
       <div className="max-w-2xl">
-        <p className="eyebrow mb-5">The challenge</p>
-        <h2 id="problem-title" className="section-heading text-white">
-          A Good-Looking Website Is Only the Start.
-        </h2>
-        <p className="section-copy">
-          Your website should explain your value, load quickly and turn visits
-          into useful actions. I connect the design, technology, search setup
-          and measurement so every part has a clear job.
-        </p>
-
-        <div className="mt-8 flex flex-wrap gap-2">
-          {capabilities.map((item) => (
-            <span key={item} className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-medium text-white">
-              {item}
-            </span>
+        <p className="eyebrow mb-5"><span>01</span> Where growth gets lost</p>
+        <h2 id="problem-title" className="section-heading text-white">Traffic means little if people leave, hesitate or disappear from your reports.</h2>
+        <ul className="mt-7 grid gap-1" aria-label="Common website growth problems">
+          {signals.map(({ label, icon: Icon }) => (
+            <li key={label} className="open-row"><span className="open-row-icon"><Icon aria-hidden="true" size={18} /></span><span>{label}</span></li>
           ))}
+        </ul>
+      </div>
+
+      <div className="gloss-panel relative overflow-hidden p-6 sm:p-8">
+        <div className="rgb-orb rgb-orb-rose -right-32 -top-32" />
+        <div className="relative">
+          <div className="mb-7 flex items-center justify-between"><span className="inline-flex items-center gap-2 text-sm font-semibold text-red-200"><CircleAlert size={17} /> Disconnected journey</span><span className="signal-dot signal-dot-red" /></div>
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+            {['Visitor', 'Website', 'Enquiry'].map((step, index) => (
+              <div key={step} className="contents">
+                <div className="journey-node"><span className="font-mono text-[0.68rem] text-primary-blue">0{index + 1}</span><strong>{step}</strong><small>{index === 0 ? 'Source unclear' : index === 1 ? 'Action unmeasured' : 'Value unknown'}</small></div>
+                {index < 2 ? <ArrowDown aria-hidden="true" size={18} className="mx-auto text-red-300/70 sm:-rotate-90" /> : null}
+              </div>
+            ))}
+          </div>
+          <div className="mt-7 border-t border-white/10 pt-5 text-center font-heading text-lg font-semibold text-white">The fix: one connected journey.</div>
         </div>
       </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <article className="surface-card p-5 sm:p-6">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-md border border-accent-violet/25 bg-accent-violet/10 text-accent-violet">
-              <TriangleAlert aria-hidden="true" size={18} />
-            </span>
-            <h3 className="font-heading text-xl font-semibold text-white">
-              Common Website Problems
-            </h3>
-          </div>
-          <div className="grid gap-3">
-            {problems.map((item) => (
-              <div key={item} className="rounded-md border border-white/10 bg-[#0b1117]/70 px-3 py-3 text-sm text-muted-text">
-                {item}
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <article className="glass-panel rounded-2xl border-success-green/30 bg-[linear-gradient(180deg,rgba(34,197,94,0.1),rgba(7,12,18,0.94))] p-5 shadow-[0_0_64px_rgba(34,197,94,0.1)] sm:p-6">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-md border border-success-green/25 bg-success-green/10 text-success-green">
-              <CheckCircle2 aria-hidden="true" size={18} />
-            </span>
-            <h3 className="font-heading text-xl font-semibold text-white">
-              Complete Digital System
-            </h3>
-          </div>
-          <div className="grid gap-3">
-            {systemItems.map((item) => (
-              <div key={item} className="rounded-md border border-success-green/15 bg-success-green/[0.07] px-3 py-3 text-sm text-white">
-                {item}
-              </div>
-            ))}
-          </div>
-        </article>
-      </div>
+      <a href="#services" className="story-link mt-1 lg:col-span-2">Next: connect the whole journey <ArrowRight aria-hidden="true" size={16} /></a>
     </AnimatedSection>
   );
 }

@@ -34,4 +34,4 @@ npm run build
 
 - Email: [infotanvir.uk@gmail.com](mailto:infotanvir.uk@gmail.com)
 - LinkedIn: [mr-tanvir10](https://www.linkedin.com/in/mr-tanvir10/)
-- WhatsApp: [01763 982903](https://wa.me/8801763982903)
+- WhatsApp: [+44 7398 715190](https://wa.me/447398715190)

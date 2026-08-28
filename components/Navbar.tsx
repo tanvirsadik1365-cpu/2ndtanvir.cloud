@@ -3,18 +3,18 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 import Brand from "@/components/Brand";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Tracking", href: "#tracking" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "Tracking", href: "/#tracking" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/#about" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function Navbar() {
@@ -41,7 +41,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const sections = navItems
-      .map(({ href }) => document.getElementById(href.slice(1)))
+      .map(({ href }) => document.getElementById(href.split("#")[1] ?? ""))
       .filter((section): section is HTMLElement => Boolean(section));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -74,6 +74,39 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
+
+    const auditWidth = new URLSearchParams(window.location.search).get("responsive-audit");
+    if (auditWidth) {
+      const timer = window.setTimeout(() => {
+        const root = document.documentElement;
+        const initialScroll = root.scrollLeft;
+        root.scrollLeft = 100;
+        const horizontalTravel = root.scrollLeft;
+        root.scrollLeft = initialScroll;
+        console.info(`[responsive-audit:${auditWidth}]`, JSON.stringify({
+          viewport: root.clientWidth,
+          rootScrollWidth: root.scrollWidth,
+          bodyScrollWidth: document.body.scrollWidth,
+          horizontalTravel,
+        }));
+      }, 1200);
+      return () => window.clearTimeout(timer);
+    }
+
+    const frames = [320, 360, 390, 414, 430].map((width) => {
+      const frame = document.createElement("iframe");
+      frame.src = `/?responsive-audit=${width}`;
+      frame.title = `Responsive audit ${width}px`;
+      frame.style.cssText = `position:fixed;left:-10000px;top:0;width:${width}px;height:896px;border:0;pointer-events:none;`;
+      document.body.appendChild(frame);
+      return frame;
+    });
+
+    return () => frames.forEach((frame) => frame.remove());
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070A]/82 shadow-[0_10px_34px_rgba(0,0,0,0.22)] backdrop-blur-xl">
       <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-primary-blue via-cyan-200 to-accent-violet" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
@@ -81,25 +114,25 @@ export default function Navbar() {
         aria-label="Primary navigation"
         className="mx-auto flex h-[4.25rem] w-[calc(100%_-_28px)] max-w-[1180px] items-center justify-between sm:w-[calc(100%_-_40px)]"
       >
-        <a href="#home" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
-          <Brand />
-        </a>
+          <Link href="/#home" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
+            <Brand />
+          </Link>
 
         <div className="hidden items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] p-1 lg:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              aria-current={activeSection === item.href.slice(1) ? "location" : undefined}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition duration-300 hover:bg-white/[0.07] hover:text-white ${activeSection === item.href.slice(1) ? "bg-primary-blue/10 text-primary-blue" : "text-muted-text"}`}
+              aria-current={activeSection === item.href.split("#")[1] ? "location" : undefined}
+              className={`rounded-md px-3 py-2 text-sm font-medium transition duration-300 hover:bg-white/[0.07] hover:text-white ${activeSection === item.href.split("#")[1] ? "bg-primary-blue/10 text-primary-blue" : "text-muted-text"}`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="group hidden items-center gap-2 rounded-md border border-primary-blue/35 bg-primary-blue px-4 py-2.5 text-sm font-semibold text-[#031018] shadow-[0_0_28px_rgba(56,189,248,0.26)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#7dd3fc] hover:shadow-[0_0_42px_rgba(56,189,248,0.36)] lg:inline-flex"
         >
           Start a Project
@@ -108,7 +141,7 @@ export default function Navbar() {
             size={16}
             className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -134,24 +167,24 @@ export default function Navbar() {
           >
             <div className="mx-auto grid w-[min(100%,520px)] gap-1 rounded-lg border border-white/10 bg-white/[0.035] p-2">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={activeSection === item.href.slice(1) ? "location" : undefined}
-                  className={`rounded-md px-3 py-3 text-sm transition hover:bg-white/[0.07] hover:text-white ${activeSection === item.href.slice(1) ? "bg-primary-blue/10 text-primary-blue" : "text-muted-text"}`}
+                  aria-current={activeSection === item.href.split("#")[1] ? "location" : undefined}
+                  className={`rounded-md px-3 py-3 text-sm transition hover:bg-white/[0.07] hover:text-white ${activeSection === item.href.split("#")[1] ? "bg-primary-blue/10 text-primary-blue" : "text-muted-text"}`}
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary-blue px-4 py-3 text-sm font-semibold text-[#031018]"
                 onClick={() => setIsOpen(false)}
               >
                 Start a Project
                 <ArrowUpRight aria-hidden="true" size={16} />
-              </a>
+              </Link>
             </div>
           </motion.div>
         ) : null}

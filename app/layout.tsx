@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SiteStatus from "@/components/SiteStatus";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -10,14 +10,20 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://tanvir.cloud"),
   title: {
-    default: "Tanvir.cloud | Websites, Apps & Growth Systems",
+    default: "London Web Design, SEO & Tracking | Tanvir.cloud",
     template: "%s | Tanvir.cloud",
   },
   description:
-    "Tanvir.cloud builds fast websites, secure backend systems, mobile apps, SEO foundations, full tracking setups and monthly digital marketing campaigns for businesses that want growth, speed and data.",
+    "London-based web design, SEO and full customer journey tracking with GTM, GA4, server-side tracking, Meta Pixel and Clarity for growing businesses.",
   applicationName: "Tanvir.cloud",
   icons: {
     icon: [{ url: "/tanvir-mark.svg", type: "image/svg+xml" }],
@@ -47,20 +53,28 @@ export const metadata: Metadata = {
     "digital marketing support",
     "website analytics setup",
     "secure backend development",
+    "London web designer",
+    "conversion tracking London",
   ],
   openGraph: {
-    title: "Tanvir.cloud - Digital Systems for Modern Businesses",
+    title: "Websites, SEO & Full-Journey Tracking | Tanvir.cloud",
     description:
-      "Premium websites, full-stack systems, mobile apps, SEO, tracking and growth support built around speed, security and data.",
+      "London-based websites, SEO and customer journey tracking built to turn attention into measurable growth.",
     url: "/",
     siteName: "Tanvir.cloud",
     type: "website",
+    images: [{ url: "/og.png", width: 1736, height: 907, alt: "Tanvir.cloud — websites, SEO and full-journey tracking in London" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tanvir.cloud - Websites, Apps, SEO, Tracking & Digital Systems",
+    title: "Tanvir.cloud - Websites, SEO & Full-Journey Tracking",
     description:
-      "Fast websites, secure backend systems, mobile apps, SEO foundations, tracking setups and monthly growth support.",
+      "Fast websites, strong SEO and connected tracking from first visit to lead or sale.",
+    images: ["/og.png"],
+  },
+  other: {
+    "geo.region": "GB-LND",
+    "geo.placename": "London",
   },
   robots: {
     index: true,
@@ -75,7 +89,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -90,11 +104,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} ${manrope.variable} antialiased`}
       suppressHydrationWarning
     >
       <body
-        className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground"
+        className="min-h-screen bg-background font-sans text-foreground"
         suppressHydrationWarning
       >
         <a href="#main-content" className="skip-link">
